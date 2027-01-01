@@ -1,4 +1,3 @@
-
 name: Deploy MathMaster to GitHub Pages
 
 on:
@@ -17,28 +16,42 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare GitHub Pages files
+      - name: Extract MathMaster ZIP
         run: |
-          mkdir -p site
-          unzip -q mathmaster-pages.zip -d site
+          mkdir -p extracted site
+          unzip -q mathmaster-pages.zip -d extracted
+
+          if [ -f extracted/mathmaster/index.html ]; then
+            cp -a extracted/mathmaster/. site/
+          elif [ -f extracted/index.html ]; then
+            cp -a extracted/. site/
+          else
+            echo "index.html tidak ditemukan dalam ZIP"
+            exit 1
+          fi
+
           test -f site/index.html
+          test -f site/css/01-tema.css
+          test -f site/js/inti/dasar.js
+          test -f site/js/main.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
