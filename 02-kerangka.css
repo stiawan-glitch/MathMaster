@@ -1,0 +1,21 @@
+/* ===== Kerangka: sidebar (desktop) / topbar + bottom nav (HP) ===== */
+#side{position:fixed;inset:0 auto 0 0;width:240px;background:linear-gradient(180deg,#10275b 0%,#0b1b42 100%);color:#fff;padding:20px 14px 28px;overflow-y:auto;z-index:20;display:flex;flex-direction:column}
+#side small{color:#a9bce8;display:block;padding:2px 10px}
+.brand{font-weight:800;font-size:1.22rem;letter-spacing:-.01em;text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:6px}
+#side .row{margin-bottom:10px;padding:0 2px}
+#side .row .brand{font-size:1.3rem}
+#side nav{display:flex;flex-direction:column;gap:3px;margin-top:16px}
+#side nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border-radius:12px;color:#dbe6ff;text-decoration:none;font-weight:500;transition:background .18s,color .18s}
+#side nav a:hover{background:#ffffff14}
+#side nav a.active{background:linear-gradient(90deg,var(--blue),#3b82f6);color:#fff;box-shadow:0 6px 16px #0003;font-weight:700}
+#side .chip{color:#fff;background:transparent;border-color:#ffffff38}
+#view{margin-left:240px;padding:28px 32px 44px;max-width:1240px;min-width:0;outline:none}
+#top,#bottom{display:none}
+#scrim{display:none}
+
+/* ===== Animasi ===== */
+.fade{animation:fade .28s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes gateIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
