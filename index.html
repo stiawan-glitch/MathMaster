@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2557">
+<meta name="description" content="MathMaster — belajar matematika SMP/MTs kelas 7–9 untuk persiapan TKA: materi, latihan, dan simulasi ujian. Bisa dipakai offline.">
+<title>MathMaster — Persiapan TKA SMP</title>
+<link rel="stylesheet" href="css/01-tema.css">
+<link rel="stylesheet" href="css/02-kerangka.css">
+<link rel="stylesheet" href="css/03-kartu-hero.css">
+<link rel="stylesheet" href="css/04-tombol-form.css">
+<link rel="stylesheet" href="css/05-soal-materi.css">
+<link rel="stylesheet" href="css/06-ujian-pencapaian.css">
+<link rel="stylesheet" href="css/07-modal-gerbang.css">
+<link rel="stylesheet" href="css/08-responsif.css">
+</head>
+<body>
+<header id="top"><a class="brand" href="#/dashboard">∑ MathMaster</a><button class="chip" data-theme-toggle aria-label="Ganti mode terang/gelap">🌓</button></header>
+<aside id="side"><div class="row between"><a class="brand" href="#/dashboard">∑ MathMaster</a><button class="chip" data-theme-toggle aria-label="Ganti mode terang/gelap">🌓</button></div><small>Persiapan TKA SMP/MTs</small><nav aria-label="Menu utama"></nav></aside>
+<div id="scrim"></div>
+<main id="view" tabindex="-1"></main>
+<nav id="bottom" aria-label="Menu bawah"></nav>
+<div id="modal" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript>Aktifkan JavaScript untuk memakai MathMaster.</noscript>
+
+<!-- Data dasar (harus paling atas) -->
+<script src="js/inti/dasar.js"></script>
+
+<!-- Materi -->
+<script src="js/materi/bilangan.js"></script>
+<script src="js/materi/aljabar.js"></script>
+<script src="js/materi/geometri.js"></script>
+<script src="js/materi/data-peluang.js"></script>
+
+<!-- Bank soal -->
+<script src="js/soal/bilangan.js"></script>
+<script src="js/soal/aljabar.js"></script>
+<script src="js/soal/geometri.js"></script>
+<script src="js/soal/data-peluang.js"></script>
+
+<!-- Rumus -->
+<script src="js/data/rumus.js"></script>
+
+<!-- Logika inti -->
+<script src="js/inti/utilitas.js"></script>
+<script src="js/inti/penyimpanan.js"></script>
+<script src="js/inti/mesin-nilai.js"></script>
+
+<!-- Komponen tampilan -->
+<script src="js/ui/kartu-soal.js"></script>
+
+<!-- Halaman -->
+<script src="js/halaman/dashboard.js"></script>
+<script src="js/halaman/materi.js"></script>
+<script src="js/halaman/latihan.js"></script>
+<script src="js/halaman/ujian.js"></script>
+<script src="js/halaman/kalkulator.js"></script>
+<script src="js/halaman/rumus-catatan.js"></script>
+<script src="js/halaman/pencapaian-riwayat.js"></script>
+<script src="js/halaman/profil.js"></script>
+<script src="js/halaman/pengaturan-panduan.js"></script>
+
+<!-- Router & start (harus paling bawah) -->
+<script src="js/main.js"></script>
+</body>
+</html>
