@@ -17,6 +17,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -25,24 +26,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract MathMaster ZIP
+      - name: Build MathMaster
         run: |
-          mkdir -p extracted site
-          unzip -q mathmaster-pages.zip -d extracted
-
-          if [ -f extracted/mathmaster/index.html ]; then
-            cp -a extracted/mathmaster/. site/
-          elif [ -f extracted/index.html ]; then
-            cp -a extracted/. site/
-          else
-            echo "index.html tidak ditemukan dalam ZIP"
-            exit 1
-          fi
+          mkdir -p site
+          cp index.html site/
+          cp -a css js site/
 
           test -f site/index.html
           test -f site/css/01-tema.css
-          test -f site/js/inti/dasar.js
           test -f site/js/main.js
+          test -f site/js/data/rumus.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
