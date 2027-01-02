@@ -11,7 +11,7 @@ Belajar matematika SMP/MTs kelas 7–9 untuk persiapan TKA. HTML, CSS, dan JavaS
 | `js/materi/` | Penjelasan, rumus, dan contoh per domain |
 | `js/soal/` | Bank soal per domain |
 | `js/data/rumus.js` | Perpustakaan rumus |
-| `js/inti/` | Data dasar, utilitas, penyimpanan, penilaian |
+| `js/inti/` | Data dasar, utilitas, penyimpanan, ID soal, penilaian |
 | `js/ui/` | Kartu soal dan gambar/diagram |
 | `js/halaman/` | Satu berkas per halaman atau kelompok halaman |
 | `js/main.js` | Menu, router, dan awal aplikasi |
@@ -30,7 +30,7 @@ Belajar matematika SMP/MTs kelas 7–9 untuk persiapan TKA. HTML, CSS, dan JavaS
 
 ## Menambah soal
 
-Tulis di **paling bawah** berkas domain, sebelum baris `})();`.
+Tulis di berkas domain, di dalam blok sebelum baris `})();`.
 
 ```js
 // Pilihan ganda: pilihan PERTAMA adalah kunci (diacak saat tampil)
@@ -45,13 +45,13 @@ BS('bulat', 2, 'R', 'Tentukan benar atau salah.', [['1 + 1 = 2', true], ['2 × 2
 
 Urutan isian awal: id materi, tingkat (1 mudah, 2 sedang, 3 sulit), kognitif (`K` pemahaman, `A` aplikasi, `R` penalaran).
 
-> **Penting:** ID soal dibuat otomatis dari urutannya dalam satu materi (`bulat-1`, `bulat-2`, …). Menyisipkan, menghapus, atau memindah soal di tengah akan membuat favorit dan riwayat pengguna menunjuk ke soal yang salah. Tambah di bawah; kalau ada soal keliru, perbaiki isinya di tempat.
+> **ID soal** dibuat dari isi soal (`js/inti/id-hash.js`), jadi soal boleh disisipkan, dipindah, atau dihapus di mana saja. Tetapi mengubah materi, jenis, teks, pilihan, kunci, atau gambar akan memberi soal itu ID baru, sehingga favorit dan riwayat pengguna untuk soal tersebut hilang. Pembahasan, rumus, tingkat, dan kognitif aman diubah. Jangan ubah tabel `LAMA` di berkas itu.
 
 Periksa hasilnya (butuh Node.js): `node alat/cek-soal.js`
 
 ## Menambah berkas baru
 
-Daftarkan di `index.html`. Urutan `<script>` penting: `inti/dasar.js` paling atas, `main.js` paling bawah.
+Daftarkan di `index.html`. Urutan `<script>` penting: `inti/dasar.js` paling atas, `inti/id-hash.js` setelah semua `soal/` dan `inti/penyimpanan.js`, `main.js` paling bawah.
 
 ## Upload ke GitHub
 
