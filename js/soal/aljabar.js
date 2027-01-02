@@ -1,4 +1,4 @@
-(function(){const {PG,NUM,MC,BS}=MM;
+function(){const {PG,NUM,MC,BS}=MM;
 PG('bentuk',1,'K','Koefisien x pada bentuk 4x² − 7x + 9 adalah …',['−7','7','4','9'],'Suku yang memuat x berpangkat satu adalah −7x, koefisiennya −7.','Koefisien = angka di depan variabel');
 PG('bentuk',1,'K','Bentuk sederhana 6a − 2b − 4a + 5b adalah …',['2a + 3b','2a − 7b','10a + 3b','5ab'],'6a−4a = 2a dan −2b+5b = 3b.','Gabungkan suku sejenis');
 NUM('bentuk',2,'A','Nilai 2p² − 3q untuk p = −3 dan q = 4 adalah …',6,'2×9 − 12 = 18 − 12 = 6.','Substitusi nilai variabel',{chk:'2*(-3)**2-3*4'});
@@ -91,4 +91,7 @@ PG('fungsi',2,'A','Diketahui f(x) = 2x² − 3x. Nilai f(−2) adalah …',['14'
 NUM('fungsi',2,'A','Tarif parkir sebuah gedung Rp3.000 untuk jam pertama dan Rp2.000 untuk setiap jam berikutnya. Biaya parkir untuk 5 jam adalah … rupiah',11000,'Jam pertama 3.000, empat jam berikutnya 4 × 2.000 = 8.000. Total 3.000 + 8.000 = 11.000.','Pisahkan jam pertama dan jam berikutnya',{story:1,chk:'3000+4*2000'});
 PG('fungsi',3,'R','Fungsi f memenuhi f(x + 2) = 3x + 5. Nilai f(6) adalah …',['17','23','13','20'],'Agar x + 2 = 6, ambil x = 4. Maka f(6) = 3(4) + 5 = 17.','Cari x yang membuat x + 2 = 6',{chk:'3*(6-2)+5'});
 BS('fungsi',2,'R','Fungsi f(x) = 4x − 1 dengan domain {0, 1, 2, 3}. Tentukan benar atau salah.',[['Range-nya adalah {−1, 3, 7, 11}',true],['Bayangan dari 2 adalah 7',true],['Domainnya adalah {1, 3, 7, 11}',false]],'f(0) = −1, f(1) = 3, f(2) = 7, f(3) = 11. Jadi range = {−1, 3, 7, 11}. {1, 3, 7, 11} bukan domain.','Range = himpunan hasil yang dipakai');
-})();
+/* ═══ Tambahan soal v3 — Aljabar kelas 7–9 (31 soal per materi) ═══ */
+/* bentuk */
+PG('bentuk',1,'K','Variabel pada bentuk 8m − 5 adalah …',['m','8','−5','8m'],'Variabel adalah huruf yang mewakili bilangan, yaitu m.','Variabel: lambang bilangan yang belum diketahui');
+PG('bentuk',1,'K','Koefisien y² pada bentuk 6x² − y
