@@ -1,16 +1,20 @@
-/* MathMaster — tema, tata letak desktop & HP (satu berkas, tanpa aset luar) */
+/* MathMaster — tema. Terang: emas, kobalt, putih. Gelap: emas, ungu, navy. Ubah warna cukup di sini. */
 :root{
-  --bg:#f2f5fb;--card:#fff;--text:#111c33;--muted:#56637f;--line:#dbe3f1;--navy:#0f2557;
-  --blue:#2563eb;--accent:#1d4ed8;--sky:#38bdf8;--soft:#e9f1ff;
-  --good:#e6f7ee;--goodb:#15803d;--bad:#fdecec;--badb:#dc2626;--warn:#f59e0b;
-  --r:16px;--r-sm:12px;--shadow:0 1px 2px #0f25570a,0 6px 20px #0f25570d;--shadow-h:0 10px 28px #0f25571f;
-  --ring:rgba(37,99,235,.18);--ring-bad:rgba(220,38,38,.16);
+  --bg:#f5f7fc;--card:#fff;--text:#0c1a3d;--muted:#52608a;--line:#d9e0f0;
+  --cobalt:#0047ab;--cobalt-deep:#002f75;--gold:#e0ab21;--gold-hi:#f6cd5c;--on-gold:#1c1400;--gold-text:#815a00;
+  --primary:#0047ab;--accent:#0047ab;--soft:#e8effc;--hover:#9db7e6;
+  --panel:linear-gradient(140deg,#0047ab 0%,#002f75 100%);--side:#002a69;--on-panel:#dbe6ff;
+  --good:#e6f7ee;--goodb:#137a38;--bad:#fdecec;--badb:#c81e1e;--warn:#e8590c;
+  --r:18px;--r-sm:12px;--shadow:0 1px 2px #002f750d,0 6px 18px #002f750f;--shadow-h:0 10px 26px #002f7524;
+  --ring:rgba(0,71,171,.2);--ring-bad:rgba(200,30,30,.16);
 }
 [data-theme=dark]{
-  --bg:#0a1122;--card:#121c36;--text:#e9efff;--muted:#a3b1d1;--line:#27365c;--navy:#081436;
-  --blue:#2563eb;--accent:#7db0ff;--sky:#38bdf8;--soft:#172750;
-  --good:#0f2e22;--goodb:#34d399;--bad:#35161c;--badb:#f87171;
-  --shadow:0 1px 2px #0006,0 8px 24px #0004;--shadow-h:0 12px 30px #0007;--ring:rgba(125,176,255,.22);--ring-bad:rgba(248,113,113,.22);
+  --bg:#080d26;--card:#121944;--text:#f0f1ff;--muted:#b0b4da;--line:#2b3370;
+  --gold:#f2c14e;--gold-hi:#ffda85;--gold-text:#f2c14e;
+  --primary:#7c3aed;--accent:#f2c14e;--soft:#231f5c;--hover:#8b5cf6;
+  --panel:linear-gradient(140deg,#4c1d95 0%,#1b1a5e 62%,#101640 100%);--side:#0b1033;--on-panel:#ded7ff;
+  --good:#0f2e22;--goodb:#34d399;--bad:#3a1530;--badb:#fb7185;--warn:#ff8a4c;
+  --shadow:0 1px 2px #0006,0 8px 22px #0005;--shadow-h:0 12px 28px #0008;--ring:rgba(139,92,246,.35);--ring-bad:rgba(251,113,133,.25);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -23,6 +27,6 @@ h2{font-size:1.12rem;font-weight:750;letter-spacing:-.01em;line-height:1.35;marg
 h3{font-size:1rem;font-weight:700;line-height:1.4;margin:.6em 0 .4em}
 p{margin:.45em 0}
 small,.muted{color:var(--muted)}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 

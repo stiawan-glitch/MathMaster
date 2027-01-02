@@ -3,19 +3,19 @@
 .dialog{background:var(--card);border-radius:20px;padding:22px;width:min(430px,100%);max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px #0007;animation:pop .22s ease}
 .dialog h3{font-size:1.15rem;margin:0 0 8px}.dialog p{margin:.4em 0}
 #toasts{position:fixed;right:16px;bottom:90px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100% - 32px));pointer-events:none}
-.toast{background:#0f2557;color:#fff;border-radius:12px;padding:11px 16px;font-size:.9rem;font-weight:600;box-shadow:0 8px 24px #0006;animation:toastIn .25s ease}
-[data-theme=dark] .toast{background:#1e2f5c;border:1px solid var(--line)}
+.toast{background:var(--side);border-left:4px solid var(--gold);color:#fff;border-radius:12px;padding:11px 16px;font-size:.9rem;font-weight:600;box-shadow:0 8px 24px #0006;animation:toastIn .25s ease}
+[data-theme=dark] .toast{background:var(--soft);border:1px solid var(--line)}
 
 /* ===== Gerbang profil (onboarding) ===== */
-body.gated{background:#0f2557}
+body.gated{background:var(--side)}
 body.gated #top,body.gated #side,body.gated #bottom,body.gated #scrim{display:none!important}
 body.gated #view{margin:0;padding:0;max-width:none}
 body.gated #toasts{bottom:20px;left:16px;right:16px;max-width:none;align-items:center}
-.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));position:relative;overflow:hidden;background:radial-gradient(90% 55% at 12% 0%,#38bdf8 0%,transparent 55%),radial-gradient(70% 50% at 100% 100%,#3b82f6 0%,transparent 60%),linear-gradient(160deg,#0f2557 0%,#142f6b 48%,#1a3f9e 100%)}
+.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));position:relative;overflow:hidden;background:var(--panel)}
 .gate::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff1f 1px,transparent 1.4px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%);pointer-events:none}
 .gate-card{position:relative;width:min(100%,470px);background:var(--card);border-radius:24px;padding:26px 22px 22px;box-shadow:0 24px 60px #0007,0 0 0 1px #ffffff14;animation:gateIn .45s cubic-bezier(.2,.8,.2,1) both}
 .gate-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.gate-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;display:grid;place-items:center;font-size:1.55rem;font-weight:800;flex:none;box-shadow:0 6px 16px #2563eb40}
+.gate-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--gold));color:#fff;display:grid;place-items:center;font-size:1.55rem;font-weight:800;flex:none;box-shadow:0 6px 16px #0003}
 .gate-logo>span:last-child{display:flex;flex-direction:column;line-height:1.25}
 .gate-logo b{font-size:1.15rem;letter-spacing:-.01em}
 .gate-logo small{font-size:.8rem}
@@ -31,11 +31,11 @@ body.gated #toasts{bottom:20px;left:16px;right:16px;max-width:none;align-items:c
 .kelas-card{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .15s,background .15s,box-shadow .15s,transform .12s}
 .kelas-card b{flex:none;width:64px;font-size:1rem;line-height:1.2}
 .kelas-card small{flex:1;font-size:.78rem;line-height:1.4}
-.kelas-opt:hover .kelas-card{border-color:#93c5fd}
+.kelas-opt:hover .kelas-card{border-color:var(--hover)}
 .kelas-opt:active .kelas-card{transform:scale(.99)}
-.kelas-opt input:checked+.kelas-card{border-color:var(--blue);background:var(--soft);box-shadow:0 0 0 3px var(--ring)}
-.kelas-opt input:checked+.kelas-card::after{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center}
-.kelas-opt input:focus-visible+.kelas-card{outline:3px solid var(--sky);outline-offset:2px}
+.kelas-opt input:checked+.kelas-card{border-color:var(--primary);background:var(--soft);box-shadow:0 0 0 3px var(--ring)}
+.kelas-opt input:checked+.kelas-card::after{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center}
+.kelas-opt input:focus-visible+.kelas-card{outline:3px solid var(--gold);outline-offset:2px}
 .gate-btn{margin-top:18px;min-height:52px;font-size:1.05rem;font-weight:750}
 .gate-foot{margin:16px 0 0;text-align:center;font-size:.8rem;color:var(--muted)}
 @media(min-width:560px){

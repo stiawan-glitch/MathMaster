@@ -7,7 +7,7 @@
 .stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 .stat strong{display:block;font-size:1.65rem;font-variant-numeric:tabular-nums;line-height:1.25}
 .stat{padding:16px;transition:transform .2s ease,box-shadow .2s ease}
-.topic{text-decoration:none;color:var(--text);border-top:4px solid var(--c,#2563eb);transition:transform .2s ease,box-shadow .2s ease}
+.topic{text-decoration:none;color:var(--text);border-top:4px solid var(--c,var(--primary));transition:transform .2s ease,box-shadow .2s ease}
 .topic h3{margin:.4em 0 .15em;font-size:1.05rem}
 .topic small{display:block;min-height:1.5em;margin-bottom:4px}
 .topic .row{margin-bottom:6px}
@@ -17,14 +17,22 @@
 .topic:active,.stat:active{transform:scale(.985)}
 
 /* ===== Hero & banner ===== */
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 150% at 100% 0%,#38bdf8 0%,transparent 46%),linear-gradient(135deg,#0f2557 0%,#1a3f9e 58%,#2563eb 100%);color:#fff;border-radius:22px;padding:26px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px;box-shadow:0 14px 32px #0f255733}
-.hero::after{content:"∑";position:absolute;right:-6px;bottom:-54px;font-size:11rem;font-weight:800;line-height:1;color:#ffffff12;pointer-events:none}
+/* Hero: bidang koordinat dengan garis fungsi emas */
+.hero{position:relative;overflow:hidden;background:linear-gradient(#ffffff12 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#ffffff12 1px,transparent 1px) 0 0/28px 28px,var(--panel);color:#fff;border-radius:24px;padding:26px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;box-shadow:var(--shadow-h);border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:0;top:0;width:180px;height:110px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'%3E%3Cpath d='M10 100Q95 95 165 8' fill='none' stroke='%23f2c14e' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='165' cy='8' r='6' fill='%23f2c14e'/%3E%3C/svg%3E") no-repeat right 14px top 14px/contain}
 .hero>div{flex:1;min-width:200px;position:relative;z-index:1}
 .hero-badge{display:inline-block;background:#ffffff24;border:1px solid #ffffff3d;padding:3px 11px;border-radius:99px;font-size:.76rem;font-weight:700;letter-spacing:.02em;margin-bottom:8px}
 .hero h1{margin:0;color:#fff}
-.hero p{margin:.35em 0 .8em;color:#e0ecff}
-.hero small{color:#dbeafe}
+.hero p{margin:.35em 0 .8em;color:#e4ecff}
+.hero small{color:#e4ecff}
 .hero .btn.light{font-weight:700;box-shadow:0 6px 16px #0003}
 .banner{display:block;background:var(--warn);color:#1a1200;border-radius:var(--r-sm);padding:12px 16px;margin-bottom:14px;font-weight:600;text-decoration:none}
-.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:99px;transition:width .45s ease}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--gold));border-radius:99px;transition:width .45s ease}
 
+
+.hero .progress{background:#ffffff33}.hero .progress i{background:var(--gold-hi)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.quick>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:92px;padding:12px 6px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);font-family:inherit;font-size:.84rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
+.quick i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--primary);color:#fff}
+.quick>:first-child i{background:var(--gold);color:var(--on-gold)}
+.hero>.btn{position:relative;z-index:1}

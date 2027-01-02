@@ -1,21 +1,21 @@
 /* ===== Tombol, chip, form ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;background:var(--blue);color:#fff;border-radius:12px;padding:11px 18px;font:inherit;font-weight:650;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s ease,filter .18s ease,box-shadow .18s ease;box-shadow:0 3px 10px #2563eb2e}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;background:var(--primary);color:#fff;border-radius:12px;padding:11px 18px;font:inherit;font-weight:650;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s ease,filter .18s ease,box-shadow .18s ease;box-shadow:0 3px 10px #0002}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.45;cursor:default;box-shadow:none;filter:none;transform:none}
 .btn.ghost{background:var(--soft);color:var(--text);box-shadow:none}
 .btn.ghost:hover{filter:none;background:var(--line)}
-.btn.light{background:#fff;color:#0f2557}
+.btn.light{background:var(--gold);color:var(--on-gold)}
 .btn.danger{background:var(--badb);box-shadow:none}
 [data-theme=dark] .btn.danger{color:#2a0b0b}
 .btn.block{display:flex;width:100%;margin-top:12px}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s}
 .chip:active{transform:scale(.96)}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.between{justify-content:space-between}.row.end{justify-content:flex-end;margin-top:16px}.row.center{justify-content:center}.center{text-align:center}
 .input{display:block;width:100%;min-height:46px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:1rem;line-height:1.4;transition:border-color .15s,box-shadow .15s}
 textarea.input{min-height:auto;resize:vertical}
-.input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--ring)}
+.input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
 .input.invalid{border-color:var(--badb);box-shadow:0 0 0 3px var(--ring-bad)}
 select.input{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
 .input.big{font-size:1.5rem;text-align:right;font-weight:600}
@@ -30,3 +30,5 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:36px;backgrou
 .tag{display:inline-block;font-size:.72rem;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--text);font-weight:650;text-transform:capitalize;line-height:1.5;white-space:nowrap}
 .tag.perbaiki{background:var(--bad)}.tag.tantangan{background:var(--good)}
 
+
+.chip.on{box-shadow:inset 0 0 0 1px var(--gold)}
