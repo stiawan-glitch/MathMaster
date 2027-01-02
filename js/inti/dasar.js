@@ -1,9 +1,9 @@
 /* Data dasar: domain & pendaftar materi/soal */
 window.MM = window.MM || {};
 MM.DOMAINS = {
-  bil: { nama: 'Bilangan', ikon: '🔢', warna: '#2563eb' },
+  bil: { nama: 'Bilangan', ikon: '🔢', warna: '#0047ab' },
   alj: { nama: 'Aljabar', ikon: '✖️', warna: '#7c3aed' },
-  geo: { nama: 'Geometri & Pengukuran', ikon: '📐', warna: '#0891b2' },
+  geo: { nama: 'Geometri & Pengukuran', ikon: '📐', warna: '#c99210' },
   dat: { nama: 'Data & Peluang', ikon: '📊', warna: '#059669' }
 };
 MM.TOPICS = [];
