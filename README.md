@@ -66,3 +66,8 @@ git push
 ```
 
 Data belajar pengguna disimpan di browser per alamat website, jadi tetap ada selama alamatnya tidak berubah.
+
+
+## Update
+- Perbaikan tampilan dan tata letak
+- Penambahan jumlah soal untuk aljabar sampai 300+ soal
