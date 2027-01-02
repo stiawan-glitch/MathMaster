@@ -19,13 +19,13 @@ MM.pages.latihan = function (el, sub) {
   const opt = (v, t, sel) => `<option value="${v}" ${sel ? 'selected' : ''}>${t}</option>`;
   el.innerHTML = `<h1>Latihan Soal</h1>
   <div class="card"><h2>Atur latihan</h2><p class="muted">Kelas disaring otomatis sesuai profilmu (Kelas ${my}). Pilih “Semua” bila ingin soal lintas kelas.</p><div class="filters">
-    <label class="lbl">Kelas<select class="input" id="pk">${opt('', 'Semua kelas')}${[7, 8, 9].map(k => opt(k, 'Kelas ' + k + (k === my ? ' (kelas saya)' : ''), k === my)).join('')}</select></label>
+    <label class="lbl">Kelas<select class="input" id="pk">${opt('', 'Semua kelas')}${[7, 8, 9].map(k => opt(k, 'Kelas ' + k, k === my)).join('')}</select></label>
     <label class="lbl">Kategori<select class="input" id="pd">${opt('', 'Semua')}${Object.entries(MM.DOMAINS).map(([k, d]) => opt(k, d.nama)).join('')}</select></label>
     <label class="lbl">Materi<select class="input" id="pt"></select></label>
-    <label class="lbl">Tingkat<select class="input" id="pl">${opt('a', 'Adaptif (disarankan)')}${opt('', 'Campuran')}${opt(1, 'Mudah')}${opt(2, 'Sedang')}${opt(3, 'Sulit')}</select></label>
+    <label class="lbl">Tingkat<select class="input" id="pl">${opt('a', 'Adaptif')}${opt('', 'Campuran')}${opt(1, 'Mudah')}${opt(2, 'Sedang')}${opt(3, 'Sulit')}</select></label>
     <label class="lbl">Jenis soal<select class="input" id="pj">${opt('', 'Semua')}${opt('pg', 'Pilihan ganda A–D')}${opt('num', 'Isian angka')}${opt('mcma', 'PG kompleks (pilih semua)')}${opt('kat', 'Benar / Salah')}${opt('story', 'Soal cerita')}${opt('fig', 'Tabel, diagram, ilustrasi')}${opt('R', 'Penalaran')}</select></label>
     <label class="lbl">Jumlah<select class="input" id="pn">${[5, 10, 20, 30].map(n => `<option ${n === 10 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-  </div><p class="muted" id="avail"></p><button class="btn" id="go">Mulai latihan</button></div>
+  </div><p class="muted" id="avail"></p><button class="btn block" id="go">Mulai latihan</button></div>
   <div class="grid two">
     <div class="card"><h2>⭐ Soal favorit (${s.favs.length})</h2><button class="btn ghost" id="favs" ${s.favs.length ? '' : 'disabled'}>Latih soal favorit</button></div>
     <div class="card"><h2>🚩 Soal sulit (${s.hard.length})</h2><button class="btn ghost" id="hard" ${s.hard.length ? '' : 'disabled'}>Latih soal sulit</button></div>
@@ -53,16 +53,20 @@ MM.pages.sesi = function (el) {
   if (!P) { location.hash = '#/latihan'; return; }
   if (P.done) {
     const b = P.res.filter(r => r === true).length, n = P.res.filter(r => r !== undefined).length;
-    el.innerHTML = `<div class="card center"><h1>Latihan selesai 🎉</h1><div class="score">${P.nilai}</div><p>${b} benar dari ${n} soal yang dijawab</p><div class="row center"><a class="btn" href="#/latihan">Latihan lagi</a><a class="btn ghost" href="#/dashboard">Dashboard</a></div></div>`;
+    el.innerHTML = `<div class="card center"><h1>Latihan selesai 🎉</h1><div class="score">${P.nilai}</div><p>${b} benar dari ${n} soal yang dijawab</p><div class="row center">${n > b ? `<button class="btn" id="retry">Ulangi ${n - b} soal yang salah</button>` : ''}<a class="btn ${n > b ? 'ghost' : ''}" href="#/latihan">Latihan lagi</a><a class="btn ghost" href="#/dashboard">Dashboard</a></div></div>
+    <div class="card"><h2>Pembahasan</h2>${P.list.map((q, i) => P.res[i] === undefined ? '' : MM.reviewItem(q, P.vals[i], P.res[i], i + 1, P.perms[i])).join('')}</div>`;
+    if (n > b) MM.$('#retry').onclick = () => { MM.startPractice(P.list.filter((_, i) => P.res[i] === false), P.label.replace(/^Ulang: /, '').replace(/^/, 'Ulang: ')); window.scrollTo(0, 0); };
     return;
   }
   const q = P.list[P.i], locked = P.res[P.i] !== undefined;
   el.innerHTML = `<div class="row between"><h2>${MM.esc(P.label)} · ${P.i + 1}/${P.list.length}</h2><button class="btn ghost" id="finish">Akhiri</button></div>
   ${MM.bar(Math.round((P.i + (locked ? 1 : 0)) / P.list.length * 100), 'progres latihan')}
-  <div class="card"><div class="row between"><p><span class="tag">${MM.topic(q.t).nama}</span> <span class="tag">${MM.LEVELS[q.l]}</span> <span class="tag">${MM.COG[q.k]}</span></p>${MM.qflags(q)}</div>
-  <div id="qbox"></div><div id="fb"></div>
-  <div class="row end">${locked ? `<button class="btn" id="next">${P.i + 1 < P.list.length ? 'Soal berikutnya →' : 'Lihat hasil'}</button>` : '<button class="btn" id="check">Periksa jawaban</button>'}</div></div>`;
+  <div class="card"><p class="qtags"><span class="tag">${MM.topic(q.t).nama}</span> <span class="tag">${MM.LEVELS[q.l]}</span> <span class="tag">${MM.COG[q.k]}</span></p>
+  <div id="qbox"></div><div id="fb"></div><div class="qflags">${MM.qflags(q)}</div>
+  <div class="actionbar">${locked ? `<button class="btn" id="next">${P.i + 1 < P.list.length ? 'Soal berikutnya →' : 'Lihat hasil'}</button>` : '<button class="btn" id="check">Periksa jawaban</button>'}</div></div>`;
   MM.mountQ(MM.$('#qbox'), q, P.perms[P.i], P.vals[P.i], locked, v => P.vals[P.i] = v);
+  const inp = MM.$('#qbox .numin');
+  if (inp && !locked) inp.onkeydown = e => { if (e.key === 'Enter') MM.$('#check').click(); };
   MM.bindFlags(el);
   if (locked) MM.$('#fb').innerHTML = MM.explain(q, P.perms[P.i], P.res[P.i]);
   const end = () => {
@@ -80,5 +84,6 @@ MM.pages.sesi = function (el) {
     if (q.type === 'num' && Number.isNaN(MM.parseNum(P.vals[P.i]))) return MM.toast('Tulis jawaban berupa angka atau pecahan.');
     P.res[P.i] = MM.engine.grade(q, P.vals[P.i]);
     MM.engine.record(q, P.res[P.i], 'latihan'); MM.engine.sync(); MM.render();
+    MM.$('#fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
 };

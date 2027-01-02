@@ -65,8 +65,8 @@ MM.pages.ujian = function (el, sub, arg) {
   const has = id => MM.engine.answered(MM.question(id), x.ans[id]);
   el.innerHTML = `<div class="exam-head"><div><b>${MM.esc(x.nama)}</b>${x.kelas ? ` <span class="tag">Kelas ${x.kelas}</span>` : ''}<br><small id="count"></small></div><div id="timer" role="timer" aria-label="Sisa waktu"></div></div>
   <div class="exam-wrap"><div class="card"><div class="row between"><h2>Soal ${x.i + 1} dari ${x.ids.length}</h2><button class="chip ${x.flags[q.id] ? 'on' : ''}" id="flag" aria-pressed="${!!x.flags[q.id]}">🔖 Tandai ditinjau</button></div>
-  <div id="qbox"></div><div class="row between"><button class="btn ghost" id="prev" ${x.i ? '' : 'disabled'}>← Sebelumnya</button><button class="btn" id="next" ${x.i < x.ids.length - 1 ? '' : 'disabled'}>Berikutnya →</button></div></div>
-  <div class="card"><h3>Nomor soal</h3><div class="navgrid">${x.ids.map((id, i) => `<button class="nbtn" data-n="${i}">${i + 1}</button>`).join('')}</div>
+  <div id="qbox"></div><div class="actionbar"><button class="btn ghost" id="prev" aria-label="Soal sebelumnya" ${x.i ? '' : 'disabled'}>←</button><button class="btn ghost" id="jump" aria-label="Lihat daftar nomor soal">▦ ${x.i + 1}/${x.ids.length}</button><button class="btn grow" id="next">${x.i < x.ids.length - 1 ? 'Berikutnya →' : 'Kumpulkan'}</button></div></div>
+  <div class="card" id="numbers"><h3>Nomor soal</h3><div class="navgrid">${x.ids.map((id, i) => `<button class="nbtn" data-n="${i}">${i + 1}</button>`).join('')}</div>
   <p class="legend"><span><i class="k ans"></i>Dijawab</span><span><i class="k"></i>Belum</span><span><i class="k flg"></i>Ditinjau</span></p><button class="btn danger block" id="end">Kumpulkan ujian</button></div></div>`;
   const paint = () => {
     MM.$$('.nbtn', el).forEach((b, i) => { const id = x.ids[i]; b.className = 'nbtn' + (has(id) ? ' ans' : '') + (x.flags[id] ? ' flg' : '') + (i === x.i ? ' cur' : ''); b.setAttribute('aria-label', `Soal ${i + 1}, ${has(id) ? 'sudah' : 'belum'} dijawab${x.flags[id] ? ', ditandai' : ''}`); });
@@ -75,7 +75,8 @@ MM.pages.ujian = function (el, sub, arg) {
   MM.mountQ(MM.$('#qbox'), q, x.perms[q.id], x.ans[q.id], false, v => { x.ans[q.id] = v; MM.store.save(); paint(); });
   const go = i => { x.i = i; MM.store.save(); MM.render(); window.scrollTo(0, 0); };
   MM.$('#prev').onclick = () => go(x.i - 1);
-  MM.$('#next').onclick = () => go(x.i + 1);
+  MM.$('#next').onclick = () => { if (x.i < x.ids.length - 1) go(x.i + 1); else MM.$('#end').click(); };
+  MM.$('#jump').onclick = () => MM.$('#numbers').scrollIntoView({ behavior: 'smooth', block: 'center' });
   MM.$$('.nbtn', el).forEach(b => b.onclick = () => go(Number(b.dataset.n)));
   MM.$('#flag').onclick = () => { x.flags[q.id] = !x.flags[q.id]; MM.store.save(); MM.render(); };
   MM.$('#end').onclick = () => {
@@ -99,7 +100,9 @@ MM.pages.hasil = function (el, i) {
   <div class="grid stats">${st(r.benar, 'Benar')}${st(r.salah, 'Salah')}${st(r.kosong, 'Kosong')}${st(r.akurasi + '%', 'Akurasi (dari yang dijawab)')}${st(MM.fmtDur(r.waktu), 'Waktu pengerjaan')}</div>
   <div class="grid two"><div class="card"><h2>Analisis per domain</h2>${doms.map(x => row(x.d.nama, x.b, x.t)).join('')}<h3>Per materi</h3>${ts.map(([k, v]) => row(MM.topic(k).nama, v.b, v.t)).join('')}</div>
   <div class="card"><h2>Perlu diperbaiki</h2>${weak.length ? weak.slice(0, 5).map(([k, v]) => `<a class="item" href="#/materi/${k}"><div><b>${MM.topic(k).nama}</b><small>${v.b}/${v.t} benar. Pelajari ulang lalu latihan.</small></div></a>`).join('') : '<p>Hebat, semua materi di paket ini minimal 70% benar. Coba Paket C (Tantangan).</p>'}</div></div>
-  <div class="card"><h2>Pembahasan semua soal</h2>${r.review.map((v, n) => { const q = MM.question(v.id); const perm = q.type === 'pg' || q.type === 'mcma' ? MM.options(q).map((_, k) => k) : []; return `<details class="rev"><summary>${v.val == null ? '⬜' : v.ok ? '✅' : '❌'} Soal ${n + 1} · ${MM.topic(q.t).nama}</summary><p>${q.q}</p>${MM.fig(q.fig)}${q.type === 'kat' ? '<ol>' + q.s.map(s => `<li>${s[0]}</li>`).join('') + '</ol>' : ''}${perm.length ? '<ol type="A">' + MM.options(q).map(o => `<li>${o}</li>`).join('') + '</ol>' : ''}<p><b>Jawabanmu:</b> ${MM.esc(MM.valText(q, v.val))}</p>${MM.explain(q, perm, v.ok)}</details>`; }).join('')}</div>`;
+  <div class="card" id="review"><div class="row between"><h2>Pembahasan</h2>${r.benar < r.total ? '<button class="chip" id="onlyno" aria-pressed="false">Hanya salah & kosong</button>' : ''}</div>${r.review.map((v, n) => MM.reviewItem(MM.question(v.id), v.val, v.ok, n + 1)).join('')}</div>`;
+  const only = MM.$('#onlyno');
+  if (only) only.onclick = () => { const on = MM.$('#review').classList.toggle('only-no'); only.classList.toggle('on', on); only.setAttribute('aria-pressed', on); };
 };
 MM.valText = (q, v) => {
   if (v == null) return 'Kosong';

@@ -30,6 +30,11 @@ MM.pages.dashboard = function (el) {
   <section class="hero"><div><span class="hero-badge">Kelas ${kelas}</span><h1>Halo, ${MM.esc(s.profile.nama)} 👋</h1><p>Level ${lv.l} · ${s.xp} XP</p>${MM.bar(E.pct(lv.have, lv.need), 'XP ke level berikutnya')}<small>${lv.need - lv.have} XP lagi ke level ${lv.l + 1}</small></div>
     <a class="btn light" id="continue" href="#/materi/${next}">Lanjutkan belajar: ${MM.topic(next).nama} →</a></section>
   ${s.exam ? '<a class="banner" href="#/ujian">⏱️ Ada simulasi yang sedang berjalan. Ketuk untuk melanjutkan.</a>' : ''}
+  <div class="quick">
+    <button type="button" id="quick"><i>${MM.icon('latihan')}</i>Latihan 10 soal</button>
+    <a href="#/ujian"><i>${MM.icon('ujian')}</i>Simulasi TKA</a>
+    <a href="#/rumus"><i>${MM.icon('rumus')}</i>Rumus</a>
+  </div>
   <div class="grid stats">
     ${stat('📚', `${studiedK}/${tks.length}`, `Materi kelas ${kelas}`)}${stat('✍️', st.answered, 'Soal dikerjakan')}${stat('🎯', st.answered ? st.akurasi + '%' : '–', 'Akurasi jawaban')}${stat('📈', st.rata == null ? '–' : st.rata, 'Rata-rata nilai')}${stat('🔥', st.streak + ' hari', 'Streak belajar')}
   </div>
@@ -40,4 +45,5 @@ MM.pages.dashboard = function (el) {
       <h3>Target mingguan</h3><div class="row between"><span>${wk} / ${s.settings.weekly} soal</span><a href="#/pengaturan">Ubah</a></div>${MM.bar(E.pct(wk, s.settings.weekly), 'target mingguan')}</div>
     <div class="card"><h2>Aktivitas terakhir</h2>${MM.activity(5)}</div>
   </div>`;
+  MM.$('#quick').onclick = () => MM.startPractice(MM.engine.pick(MM.QUESTIONS.filter(q => MM.topic(q.t).kelas === kelas), 10, true), 'Latihan cepat');
 };
