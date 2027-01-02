@@ -69,5 +69,27 @@ Data belajar pengguna disimpan di browser per alamat website, jadi tetap ada sel
 
 
 ## Update
-- Perbaikan tampilan dan tata letak
-- Penambahan jumlah soal untuk aljabar sampai 300+ soal
+Tampilan
+
+• Mode terang: putih, biru kobalt, dan emas
+• Mode gelap: navy, ungu, dan emas
+• Beranda baru dengan kartu sapaan dan pintasan Latihan 10 soal, Simulasi TKA, dan Rumus
+• Ikon garis menggantikan emoji di menu
+
+Latihan dan simulasi
+
+• Halaman tidak lagi melompat ke atas setelah memeriksa jawaban
+• Tombol utama menempel di bawah layar
+• Simulasi punya tombol ke daftar nomor soal dan tombol "Kumpulkan" di soal terakhir
+• Jawaban diberi label "✓ Benar" atau "✗ Pilihanmu"
+• Pembahasan dipisah menjadi jawaban benar, penjelasan, dan rumus
+• Hasil latihan menampilkan pembahasan dan tombol ulangi soal yang salah
+• Hasil simulasi bisa disaring ke soal yang salah dan kosong
+
+Bank soal: dari 542 menjadi 1.442
+
+Domain 	Sebelum 	Sekarang
+Aljabar 	301 	301
+Geometri 	96 	396
+Bilangan 	85 	385
+Data & Peluang 	60 	360
